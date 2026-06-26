@@ -1,0 +1,68 @@
+/* src/pages/AddTransaction.module.css */
+
+.page {
+  display: flex;
+  justify-content: center;
+}
+
+.container {
+  width: 100%;
+  max-width: 640px;
+}
+
+.header {
+  margin-bottom: 24px;
+}
+
+.title {
+  font-family: var(--font-display);
+  font-size: 1.6rem;
+  letter-spacing: -0.5px;
+  margin-bottom: 4px;
+}
+
+.sub {
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+/* Success banner */
+.successBanner {
+  background: rgba(0, 200, 150, 0.10);
+  border: 1px solid rgba(0, 200, 150, 0.25);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--accent-green);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.viewBtn {
+  margin-left: auto;
+  font-size: 0.775rem;
+  font-weight: 700;
+  color: var(--accent-green);
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-body);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* Form card */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 32px;
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 768px) {
+  .card { padding: 20px; border-radius: var(--radius-md); }
+}

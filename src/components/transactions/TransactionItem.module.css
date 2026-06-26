@@ -1,0 +1,162 @@
+/* src/components/transactions/TransactionItem.module.css */
+
+/* ── Table row ── */
+.row {
+  display: grid;
+  /* Column widths: name takes most space, others fixed */
+  grid-template-columns: 2.5fr 1.2fr 0.8fr 1fr 1.1fr;
+  align-items: center;
+  padding: 13px 20px;
+  border-bottom: 1px solid var(--border);
+  transition: var(--transition);
+  cursor: default;
+}
+
+.row:last-child { border-bottom: none; }
+.row:hover      { background: var(--bg-input); }
+
+/* Show action buttons only on row hover */
+.row:hover .actions { opacity: 1; }
+
+/* ── Col 1: Name ── */
+.colName {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 0; /* Allows text truncation */
+}
+
+.emoji {
+  width: 36px; height: 36px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1rem;
+  flex-shrink: 0;
+}
+
+.nameBlock {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.desc {
+  font-weight: 600;
+  font-size: 0.85rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.method {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+/* ── Col 2: Category ── */
+
+
+.catBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 9px;
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: capitalize;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+}
+
+/* ── Col 3: Type ── */
+
+
+.typeBadge {
+  display: inline-flex;
+  padding: 3px 10px;
+  border-radius: 100px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.income  {
+  background: rgba(0,   200, 150, 0.12);
+  color: var(--accent-green);
+}
+
+.expense {
+  background: rgba(255, 77,  109, 0.12);
+  color: var(--accent-red);
+}
+
+/* ── Col 4: Date ── */
+.colDate {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+}
+
+/* ── Col 5: Amount + Actions ── */
+.colAmount {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.amount {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.amtIncome  { color: var(--accent-green); }
+.amtExpense { color: var(--accent-red); }
+
+/* ── Action buttons ── */
+.actions {
+  display: flex;
+  gap: 4px;
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.actionBtn {
+  width: 28px; height: 28px;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  cursor: pointer;
+  background: var(--bg-input);
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.editBtn:hover {
+  background: rgba(67, 97, 238, 0.12);
+  color: var(--accent-blue);
+}
+
+.deleteBtn:hover {
+  background: rgba(255, 77, 109, 0.12);
+  color: var(--accent-red);
+}
+
+/* ── Responsive — hide some columns on mobile ── */
+@media (max-width: 768px) {
+  .row {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+  /* Hide category and date columns on mobile */
+  .colCategory,
+  .colDate { display: none; }
+}

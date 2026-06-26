@@ -1,0 +1,86 @@
+/* src/components/dashboard/SummaryCard.module.css */
+
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition);
+  box-shadow: var(--shadow-sm);
+  cursor: default;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+  transform: translateY(-2px);
+}
+
+/* ── Decorative background circle ── */
+.bgCircle {
+  position: absolute;
+  top: -20px; right: -20px;
+  width: 80px; height: 80px;
+  border-radius: 50%;
+  opacity: 0.08;
+}
+
+/* Each variant gets a different circle color */
+.balance .bgCircle  { background: var(--accent-blue); }
+.income  .bgCircle  { background: var(--accent-green); }
+.expense .bgCircle  { background: var(--accent-red); }
+.savings .bgCircle  { background: var(--accent-purple); }
+
+/* ── Icon box ── */
+.iconBox {
+  width: 40px; height: 40px;
+  border-radius: var(--radius-sm);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.1rem;
+  margin-bottom: 16px;
+}
+
+.balance .iconBox  { background: rgba(67,  97,  238, 0.12); }
+.income  .iconBox  { background: rgba(0,   200, 150, 0.12); }
+.expense .iconBox  { background: rgba(255, 77,  109, 0.12); }
+.savings .iconBox  { background: rgba(123, 94,  167, 0.12); }
+
+/* ── Label ── */
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1.2px;
+  color: var(--text-muted);
+  margin-bottom: 6px;
+}
+
+/* ── Value ── */
+.value {
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 10px;
+}
+
+/* Each variant gets a different value color */
+.balance .value  { color: var(--accent-blue); }
+.income  .value  { color: var(--accent-green); }
+.expense .value  { color: var(--accent-red); }
+.savings .value  { color: var(--accent-purple); }
+
+/* ── Trend ── */
+.trend {
+  font-size: 0.75rem;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.up   { color: var(--accent-green); }
+.down { color: var(--accent-red); }

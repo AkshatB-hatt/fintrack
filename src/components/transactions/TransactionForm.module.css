@@ -1,0 +1,181 @@
+/* src/components/transactions/TransactionForm.module.css */
+
+.form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* ── Type toggle ── */
+.typeToggle {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--bg-input);
+  border-radius: var(--radius-sm);
+  padding: 4px;
+  gap: 4px;
+}
+
+.typeBtn {
+  padding: 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 0.875rem;
+  text-align: center;
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-muted);
+  background: transparent;
+  border: none;
+  font-family: var(--font-body);
+}
+
+.typeBtnExpense {
+  background: var(--accent-red);
+  color: white;
+  box-shadow: 0 4px 12px rgba(255, 77, 109, 0.3);
+}
+
+.typeBtnIncome {
+  background: var(--accent-green);
+  color: white;
+  box-shadow: 0 4px 12px rgba(0, 200, 150, 0.3);
+}
+
+/* ── Form groups ── */
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+@media (max-width: 500px) {
+  .formRow { grid-template-columns: 1fr; }
+}
+
+.label {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--text-secondary);
+}
+
+.optional {
+  font-weight: 400;
+  text-transform: none;
+  letter-spacing: 0;
+  color: var(--text-muted);
+  font-size: 0.7rem;
+}
+
+/* ── Inputs ── */
+.input {
+  width: 100%;
+  padding: 11px 15px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-primary);
+  font-size: 0.9rem;
+  font-family: var(--font-body);
+  outline: none;
+  transition: var(--transition);
+}
+
+.input:focus {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 3px rgba(67, 97, 238, 0.10);
+  background: var(--bg-secondary);
+}
+
+.inputError { border-color: var(--accent-red) !important; }
+
+/* Amount input with ₹ prefix */
+.amountWrap { position: relative; }
+
+.currencySymbol {
+  position: absolute;
+  left: 14px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-weight: 700;
+  color: var(--text-secondary);
+  font-family: var(--font-mono);
+  pointer-events: none;
+}
+
+.amountInput {
+  padding-left: 32px;
+  font-family: var(--font-mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Remove number input arrows */
+.amountInput::-webkit-outer-spin-button,
+.amountInput::-webkit-inner-spin-button { -webkit-appearance: none; }
+
+.error {
+  font-size: 0.72rem;
+  color: var(--accent-red);
+  font-weight: 500;
+}
+
+/* ── Category grid ── */
+.catGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+@media (max-width: 480px) {
+  .catGrid { grid-template-columns: repeat(3, 1fr); }
+}
+
+.catBtn {
+  padding: 10px 6px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--border);
+  background: var(--bg-input);
+  cursor: pointer;
+  text-align: center;
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-family: var(--font-body);
+}
+
+.catBtn:hover {
+  border-color: var(--text-muted);
+  background: var(--bg-secondary);
+}
+
+.catBtnSelected { transform: scale(1.03); }
+
+.catEmoji { font-size: 1.2rem; }
+
+.catLabel {
+  font-size: 0.58rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+  text-align: center;
+  line-height: 1.2;
+}
+
+/* ── Buttons row ── */
+.btnRow {
+  display: flex;
+  gap: 10px;
+  margin-top: 4px;
+}

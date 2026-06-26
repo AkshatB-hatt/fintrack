@@ -1,0 +1,75 @@
+/* src/styles/theme.css */
+
+/* =====================================================
+   LIGHT THEME — default
+   Applied when <html> has no data-theme attribute
+   ===================================================== */
+:root {
+  /* --- Backgrounds --- */
+  --bg-primary:    #f7f5f0;   /* Main page background */
+  --bg-secondary:  #ffffff;   /* Topbar, cards */
+  --bg-card:       #ffffff;   /* All card surfaces */
+  --bg-sidebar:    #1a1a2e;   /* Sidebar always dark */
+  --bg-input:      #f0ede8;   /* Input fields, tabs */
+
+  /* --- Text --- */
+  --text-primary:   #1a1a2e;  /* Headings, main content */
+  --text-secondary: #6b6b7b;  /* Subtext, descriptions */
+  --text-muted:     #9b9bab;  /* Placeholders, labels */
+  --text-sidebar:   #e8e8f0;  /* Sidebar text */
+
+  /* --- Accent Colors --- */
+  --accent-green:   #00c896;  /* Income, success, savings */
+  --accent-red:     #ff4d6d;  /* Expense, danger, delete */
+  --accent-blue:    #4361ee;  /* Primary actions, balance */
+  --accent-amber:   #f4a261;  /* Warnings, budget alerts */
+  --accent-purple:  #7b5ea7;  /* Savings rate, investments */
+
+  /* --- Borders & Shadows --- */
+  --border:         #e8e4dd;
+  --shadow-sm:  0 2px 8px  rgba(26, 26, 46, 0.06);
+  --shadow-md:  0 8px 32px rgba(26, 26, 46, 0.10);
+  --shadow-lg:  0 24px 64px rgba(26, 26, 46, 0.14);
+
+  /* --- Border Radius --- */
+  --radius-sm:  8px;
+  --radius-md:  16px;
+  --radius-lg:  24px;
+
+  /* --- Typography --- */
+  --font-display: 'DM Serif Display', serif;  /* Titles, logo, card values */
+  --font-body:    'DM Sans', sans-serif;       /* Everything else */
+  --font-mono:    'JetBrains Mono', monospace; /* Amounts, dates */
+
+  /* --- Layout --- */
+  --sidebar-w:   240px;   /* Sidebar width — used in layout calculations */
+  --topbar-h:    64px;    /* Topbar height */
+
+  /* --- Transitions --- */
+  --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =====================================================
+   DARK THEME
+   Applied when <html data-theme="dark">
+   Only overrides what CHANGES — sidebar stays dark always
+   ===================================================== */
+[data-theme="dark"] {
+  --bg-primary:    #0f0f1a;
+  --bg-secondary:  #1a1a2e;
+  --bg-card:       #1e1e32;
+  --bg-input:      #252540;
+
+  --text-primary:   #e8e8f8;
+  --text-secondary: #9090b0;
+  --text-muted:     #606080;
+
+  --border:         #2a2a45;
+
+  --shadow-sm:  0 2px 8px  rgba(0, 0, 0, 0.30);
+  --shadow-md:  0 8px 32px rgba(0, 0, 0, 0.40);
+  --shadow-lg:  0 24px 64px rgba(0, 0, 0, 0.50);
+
+  /* Accent colors stay the same in dark mode —
+     they're vivid enough to work on dark backgrounds */
+}

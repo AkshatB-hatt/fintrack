@@ -1,0 +1,33 @@
+/* src/components/common/AppLayout.module.css */
+
+.shell {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Offset main content by sidebar width on desktop */
+.main {
+  flex: 1;
+  margin-left: var(--sidebar-w);
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Sidebar width is 0px on mobile via CSS variable,
+     so margin-left becomes 0 automatically */
+  transition: margin-left 0.3s ease;
+}
+
+/* Page content padding */
+.content {
+  flex: 1;
+  padding: 28px 32px;
+}
+
+@media (max-width: 768px) {
+  .main {
+    margin-left: 0;
+  }
+  .content {
+    padding: 20px 16px;
+  }
+}

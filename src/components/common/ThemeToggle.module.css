@@ -1,0 +1,49 @@
+/* src/components/common/ThemeToggle.module.css */
+
+.toggle {
+  width: 56px;
+  height: 28px;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 100px;
+  position: relative;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  padding: 0 6px;
+  transition: var(--transition);
+}
+
+.toggle:hover {
+  border-color: var(--accent-blue);
+}
+
+.icon {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  color: var(--text-secondary);
+  z-index: 1;
+  transition: var(--transition);
+  /* Swap icon side based on theme */
+  left: 7px;
+}
+
+[data-theme="dark"] .icon {
+  left: unset;
+  right: 7px;
+  color: var(--accent-green);
+}
+
+/* Sliding pill */
+.pill {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  background: var(--text-primary);
+  border-radius: 50%;
+  transition: var(--transition);
+}
+
+.left  { left: 4px; }
+.right { left: 32px; background: var(--accent-green); }
